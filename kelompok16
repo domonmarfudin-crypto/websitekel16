@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyShop Pro</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* VIDEO BACKGROUND */
+video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+/* LOADING */
+#loading {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+}
+
+.loader {
+  border: 5px solid #ccc;
+  border-top: 5px solid cyan;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.5);
+  color: white;
+}
+
+nav a {
+  margin-left: 15px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* PAGE */
+.page {
+  display: none;
+  padding: 30px;
+  color: white;
+  animation: fade 0.5s;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  text-shadow: 0 0 20px cyan;
+}
+
+/* GRID */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: rgba(0,0,0,0.5);
+  padding: 15px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* ANGGOTA */
+.anggota img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+}
+
+footer img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+/* WA */
+.wa {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <h2>Loading MyShop...</h2>
+  <div class="loader"></div>
+</div>
+
+<!-- VIDEO -->
+<video autoplay muted loop>
+  <source src="bglaut.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>MyShop</h2>
+  <div>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('produk')">Produk</a>
+    <a onclick="showPage('anggota')">Anggota</a>
+    <a onclick="showPage('dokumentasi')">Dokumentasi</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>Solusi Produk Berkualitas untuk Kebutuhan Anda</h1>
+    <p>Produk terbaik dengan harga terjangkau dan pelayanan cepat</p>
+    <button onclick="showPage('produk')" style="padding:12px 25px; border-radius:30px;">
+      Lihat Produk
+    </button>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<div id="produk" class="page">
+  <h1 style="text-align:center;">Produk Kami</h1>
+
+  <div style="display:flex; justify-content:center; margin-top:30px;">
+    <div class="card" style="max-width:320px;">
+      <img src="produk1.jpg">
+      <h2>Produk Premium</h2>
+      <p style="color:#00e5ff;">Rp10.000</p>
+
+      <p style="font-size:14px; margin-top:10px;">
+        Produk Premium adalah pilihan terbaik dengan kualitas tinggi,
+        harga terjangkau, dan cocok untuk semua kalangan.
+      </p>
+
+      <button onclick="wa()" style="margin-top:15px;">Beli Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANGGOTA -->
+<div id="anggota" class="page">
+  <h1>Tim Kami</h1>
+  <div class="container anggota">
+    <div class="card"><img src="nayla.jpg"><h3>nayla</h3></div>
+    <div class="card"><img src="sucy.jpg"><h3>sucy</h3></div>
+    <div class="card"><img src="vira.jpg"><h3>vira</h3></div>
+    <div class="card"><img src="anggota4.jpg"><h3>Anggota 4</h3></div>
+    <div class="card"><img src="anggota5.jpg"><h3>Anggota 5</h3></div>
+    <div class="card"><img src="anggota6.jpg"><h3>Anggota 6</h3></div>
+    <div class="card"><img src="anggota7.jpg"><h3>Anggota 7</h3></div>
+    <div class="card"><img src="anggota8.jpg"><h3>Anggota 8</h3></div>
+    <div class="card"><img src="anggota9.jpg"><h3>Anggota 9</h3></div>
+    <div class="card"><img src="anggota10.jpg"><h3>Anggota 10</h3></div>
+  </div>
+</div>
+
+<!-- DOKUMENTASI -->
+<div id="dokumentasi" class="page">
+  <h1 style="text-align:center;">Dokumentasi</h1>
+
+  <div class="container" style="margin-top:30px;">
+
+    <div class="card">
+      <img src="dokumentasi1.jpg">
+      <h3>Kegiatan 1</h3>
+      <p style="font-size:14px;">Proses pembuatan produk oleh tim.</p>
+    </div>
+
+    <div class="card">
+      <img src="dokumentasi2.jpg">
+      <h3>Kegiatan 2</h3>
+      <p style="font-size:14px;">Diskusi dan perencanaan produk.</p>
+    </div>
+
+    <div class="card">
+      <img src="dokumentasi3.jpg">
+      <h3>Kegiatan 3</h3>
+      <p style="font-size:14px;">Hasil akhir produk siap jual.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="deca.png">
+  <p><b>MyShop</b></p>
+  <p style="font-size:12px;">© 2026 MyShop</p>
+</footer>
+
+<div class="wa" onclick="wa()">💬</div>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+}
+
+function wa() {
+  window.open("https://wa.me/6288975483453");
+}
+
+window.onload = function() {
+  setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
